@@ -3,127 +3,394 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VENDE MAIS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f6">
+<title>VENDE MAIS | Estratégia para crescer</title>
 <style>
+:root{
+ --orange:#e8793e;
+ --dark:#252521;
+ --muted:#777770;
+ --bg:#faf9f6;
+ --white:#fff;
+ --line:#eae8e2;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
-header{padding:22px;background:#181818;border-bottom:2px solid #ff6b19}
-.logo{font-size:27px;font-weight:900}
-.logo span,h2{color:#ff6b19}
-main{max-width:650px;margin:auto;padding:22px}
-.hero{padding:25px 0}
-.hero h1{font-size:36px;margin-bottom:10px}
-p{color:#bbb;line-height:1.5}
-.card{background:#1c1c1c;border:1px solid #333;border-radius:15px;padding:20px;margin:18px 0}
-label{display:block;margin:16px 0 7px;font-weight:bold}
-input,select,textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #444;background:#111;color:white;font-size:16px}
-button{width:100%;padding:15px;background:#ff6b19;color:#111;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin-top:20px}
-.result{display:none}
-.result h3{color:#ff8a45}
-li{margin:12px 0;color:#ddd;line-height:1.5}
-.small{font-size:12px;color:#999}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--dark);font-family:Arial,Helvetica,sans-serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{max-width:1120px;margin:auto;min-height:72px;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--orange)}
+.menu{display:flex;gap:26px}
+.menu a{font-size:13px;color:#555}
+.menu a:hover{color:var(--orange)}
+.nav-btn{background:var(--dark);color:#fff;border:0;border-radius:7px;padding:12px 16px;font-size:12px;font-weight:bold}
+main{max-width:1120px;margin:auto;padding:0 22px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:45px;padding:75px 0}
+.eyebrow{font-size:11px;font-weight:bold;letter-spacing:2px;color:var(--orange);text-transform:uppercase}
+h1{font-size:clamp(42px,6vw,65px);letter-spacing:-3px;line-height:1.05;margin:20px 0}
+h1 span{color:var(--orange)}
+p{color:var(--muted);line-height:1.7}
+.hero p{font-size:16px;max-width:490px}
+.primary{display:inline-block;background:var(--orange);color:white;border:0;padding:15px 22px;border-radius:8px;font-size:13px;font-weight:bold}
+.secondary{display:inline-block;margin-left:18px;font-size:13px;font-weight:bold}
+.hero-actions{margin-top:27px}
+.hero-box{background:#f0ede6;border-radius:17px;padding:30px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between}
+.hero-box .small{font-size:11px;color:#777;letter-spacing:1px}
+.hero-box h2{font-size:30px;line-height:1.2;letter-spacing:-1px;max-width:300px}
+.hero-box p{font-size:13px}
+.hero-bottom{display:flex;align-items:center;gap:12px}
+.hero-symbol{width:43px;height:43px;background:white;border-radius:10px;display:grid;place-items:center;color:var(--orange);font-size:22px}
+.hero-bottom strong{font-size:12px}
+.hero-bottom small{display:block;color:#777;margin-top:4px}
+.section{padding:65px 0;border-top:1px solid var(--line)}
+.section-head{max-width:590px;margin-bottom:30px}
+.section-head h2{font-size:34px;letter-spacing:-1.5px;margin:12px 0}
+.section-head p{font-size:14px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{background:white;border:1px solid var(--line);border-radius:12px;padding:22px}
+.feature-icon{width:43px;height:43px;background:#fbf1e9;border-radius:10px;display:grid;place-items:center;font-size:21px;color:var(--orange)}
+.feature h3{font-size:16px;margin:17px 0 8px}
+.feature p{font-size:13px;margin:0}
+.plans-intro{text-align:center;max-width:600px;margin:0 auto 35px}
+.plans-intro h2{font-size:36px;letter-spacing:-1.5px;margin:12px 0}
+.plans-intro p{font-size:14px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:850px;margin:auto;align-items:stretch}
+.plan{background:white;border:1px solid var(--line);border-radius:15px;padding:28px;display:flex;flex-direction:column}
+.plan.pro{border:2px solid var(--orange);position:relative}
+.plan-label{font-size:11px;letter-spacing:1.5px;font-weight:bold;color:var(--muted)}
+.plan.pro .plan-label{color:var(--orange)}
+.plan h3{font-size:23px;margin:12px 0 4px}
+.price{font-size:38px;font-weight:800;letter-spacing:-2px;margin:20px 0 4px}
+.price small{font-size:13px;font-weight:normal;color:var(--muted);letter-spacing:0}
+.plan-description{font-size:13px;min-height:45px}
+.plan ul{list-style:none;padding:0;margin:20px 0 25px;flex:1}
+.plan li{font-size:13px;color:#555;padding:10px 0;border-bottom:1px solid #f0eee9}
+.plan li:before{content:"✓";color:var(--orange);font-weight:bold;margin-right:10px}
+.plan-button{display:block;text-align:center;border:1px solid var(--dark);border-radius:8px;padding:14px;font-size:13px;font-weight:bold}
+.pro .plan-button{background:var(--orange);color:white;border-color:var(--orange)}
+.plan-note{text-align:center;font-size:11px;margin-top:18px}
+.locked-section{background:#f0ede6;border-radius:15px;padding:32px;margin-top:35px}
+.locked-title{font-size:23px;margin:10px 0}
+.locked-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.locked-item{background:white;border:1px solid #e7e2d8;border-radius:10px;padding:17px}
+.locked-item span{font-size:20px}
+.locked-item strong{display:block;font-size:13px;margin-top:10px}
+.locked-item small{font-size:11px;color:var(--muted)}
+.form-card{background:white;border:1px solid var(--line);border-radius:14px;padding:28px;max-width:780px;margin:auto}
+.form-card h2{font-size:28px;letter-spacing:-1px;margin:12px 0}
+.form-card>p{font-size:14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:12px;font-weight:bold;margin-bottom:8px}
+input,select{width:100%;padding:14px;border:1px solid #deddd8;border-radius:8px;background:white;font-size:14px;color:var(--dark)}
+.form-card button{width:100%;margin-top:22px}
+.result{display:none;background:#fbf5ef;border:1px solid #f0dfd2;border-radius:10px;padding:22px;margin-top:20px}
+.result li{font-size:14px;line-height:1.6;margin:10px 0}
+.result p{font-size:13px}
+footer{background:white;border-top:1px solid var(--line);text-align:center;padding:30px 15px;color:var(--muted);font-size:12px}
+@media(max-width:720px){
+ .nav{padding:0 15px;min-height:67px}
+ .logo{font-size:20px}
+ .menu{display:none}
+ .nav-btn{font-size:11px;padding:11px}
+ main{padding:0 16px}
+ .hero{grid-template-columns:1fr;padding:52px 0;gap:27px}
+ h1{font-size:45px;letter-spacing:-2px}
+ .hero-box{min-height:260px}
+ .section{padding:45px 0}
+ .section-head h2,.plans-intro h2{font-size:29px}
+ .feature-grid{grid-template-columns:1fr}
+ .plans{grid-template-columns:1fr}
+ .locked-grid{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .form-card{padding:20px}
+ .secondary{display:block;margin:18px 0 0}
+}
 </style>
 </head>
 <body>
-<header><div class="logo">VENDE MAIS<span>.</span></div><div class="small">MENOS IMPROVISO. MAIS ESTRATÉGIA.</div></header>
+
+<header>
+<nav class="nav">
+<a href="#inicio" class="logo">VENDE <span>MAIS</span></a>
+<div class="menu">
+<a href="#inicio">Início</a>
+<a href="#recursos">Recursos</a>
+<a href="#planos">Planos</a>
+<a href="#diagnostico">Diagnóstico</a>
+</div>
+<button class="nav-btn" onclick="ir('planos')">Conhecer planos</button>
+</nav>
+</header>
+
 <main>
-<section class="hero">
-<h1>Sua empresa pode vender mais.</h1>
-<p>Descubra oportunidades para melhorar suas vendas com um diagnóstico inicial e um plano de ação personalizado.</p>
+
+<section class="hero" id="inicio">
+<div>
+<div class="eyebrow">Menos improviso. Mais estratégia.</div>
+<h1>Seu negócio merece uma <span>estratégia melhor.</span></h1>
+<p>
+Uma plataforma para pequenos empreendedores que querem
+organizar suas ideias, melhorar sua divulgação e desenvolver
+estratégias para vender mais.
+</p>
+<div class="hero-actions">
+<a href="#planos" class="primary">Conhecer os planos →</a>
+<a href="#diagnostico" class="secondary">Começar grátis</a>
+</div>
+</div>
+<div class="hero-box">
+<div class="small">INTELIGÊNCIA PARA PEQUENOS NEGÓCIOS</div>
+<div>
+<h2>Transforme suas ideias em oportunidades.</h2>
+<p>Conheça seu negócio. Descubra possibilidades. Planeje seus próximos passos.</p>
+</div>
+<div class="hero-bottom">
+<div class="hero-symbol">↗</div>
+<div><strong>VENDE MAIS</strong><small>Estratégia para crescer</small></div>
+</div>
+</div>
 </section>
-<section class="card">
-<h2>Conheça sua empresa</h2>
+
+<section class="section" id="recursos">
+<div class="section-head">
+<div class="eyebrow">Conheça a plataforma</div>
+<h2>O que você precisa para dar o próximo passo.</h2>
+<p>Comece gratuitamente e descubra as ferramentas disponíveis para desenvolver seu negócio.</p>
+</div>
+<div class="feature-grid">
+<div class="feature">
+<div class="feature-icon">◎</div>
+<h3>Diagnóstico empresarial</h3>
+<p>Identifique dificuldades e oportunidades da sua empresa.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">↗</div>
+<h3>Estratégia de vendas</h3>
+<p>Receba orientações para melhorar a organização comercial.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">✳</div>
+<h3>Marketing inteligente</h3>
+<p>Tenha acesso a ferramentas de conteúdo e divulgação no PRO.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="planos">
+<div class="plans-intro">
+<div class="eyebrow">Escolha seu caminho</div>
+<h2>Comece do seu jeito.</h2>
+<p>Conheça o plano gratuito ou desbloqueie todos os recursos com o VENDE MAIS PRO.</p>
+</div>
+
+<div class="plans">
+<div class="plan">
+<div class="plan-label">PLANO GRATUITO</div>
+<h3>VENDE MAIS FREE</h3>
+<div class="price">R$ 0</div>
+<p class="plan-description">Para quem quer entender melhor seu negócio e começar a se organizar.</p>
+<ul>
+<li>Diagnóstico básico da empresa</li>
+<li>Identificação das principais dificuldades</li>
+<li>Orientações iniciais de melhoria</li>
+</ul>
+<a href="#diagnostico" class="plan-button">Começar gratuitamente</a>
+</div>
+
+<div class="plan pro">
+<div class="plan-label">PLANO COMPLETO</div>
+<h3>VENDE MAIS PRO</h3>
+<div class="price">R$ 35,90 <small>/ mês</small></div>
+<p class="plan-description">Para quem quer ferramentas completas para planejar, divulgar e crescer.</p>
+<ul>
+<li>Tudo do plano gratuito</li>
+<li>Diagnóstico personalizado</li>
+<li>Plano estratégico de vendas</li>
+<li>Modelos de posts e legendas</li>
+<li>Modelos de stories e campanhas</li>
+<li>Calendário de conteúdo</li>
+<li>Assistente de marketing com IA</li>
+<li>Criação personalizada de conteúdos</li>
+</ul>
+<a href="https://mpago.la/1bYX7u1" target="_blank" rel="noopener" class="plan-button">Assinar VENDE MAIS PRO →</a>
+</div>
+</div>
+<p class="plan-note">O pagamento é processado pelo Mercado Pago. O acesso automático será integrado em uma próxima etapa.</p>
+
+<div class="locked-section">
+<div class="eyebrow">Exclusivo para assinantes PRO</div>
+<h3 class="locked-title">Mais ferramentas. Mais possibilidades.</h3>
+<p>Veja algumas das ferramentas que farão parte da experiência PRO.</p>
+<div class="locked-grid">
+<div class="locked-item"><span>✍️</span><strong>Legendas personalizadas</strong><small>Textos para divulgar produtos e serviços.</small></div>
+<div class="locked-item"><span>📱</span><strong>Modelos de posts</strong><small>Ideias para publicações e stories.</small></div>
+<div class="locked-item"><span>✨</span><strong>VENDE MAIS IA</strong><small>Assistente para criação de conteúdo.</small></div>
+<div class="locked-item"><span>📅</span><strong>Calendário editorial</strong><small>Planejamento de publicações.</small></div>
+<div class="locked-item"><span>📣</span><strong>Campanhas de vendas</strong><small>Ideias para divulgar ofertas.</small></div>
+<div class="locked-item"><span>🎯</span><strong>Plano estratégico</strong><small>Ações para desenvolver seu negócio.</small></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="diagnostico">
+<div class="form-card">
+<div class="eyebrow">Acesso gratuito</div>
+<h2>Vamos conhecer seu negócio?</h2>
+<p>Responda às perguntas e receba um diagnóstico inicial com orientações.</p>
+
 <form id="form">
-<label>Nome da empresa</label>
-<input id="nome" placeholder="Nome da sua empresa">
-<label>Qual é o seu ramo?</label>
+<div class="form-grid">
+<div class="field">
+<label for="nome">Nome da empresa</label>
+<input id="nome" placeholder="Ex.: Minha Loja" required>
+</div>
+<div class="field">
+<label for="ramo">Segmento</label>
 <select id="ramo">
 <option>Beleza e estética</option>
-<option>Loja de roupas</option>
+<option>Moda e vestuário</option>
 <option>Alimentação</option>
 <option>Serviços</option>
 <option>Saúde</option>
 <option>Artesanato</option>
+<option>Educação</option>
 <option>Outro</option>
 </select>
-<label>O que você vende?</label>
-<input id="produto" required placeholder="Ex.: roupas, bolos, botox">
-<label>Qual sua maior dificuldade?</label>
+</div>
+<div class="field full">
+<label for="produto">O que sua empresa vende?</label>
+<input id="produto" placeholder="Descreva seus produtos ou serviços" required>
+</div>
+<div class="field full">
+<label for="problema">Qual é sua maior dificuldade?</label>
 <select id="problema">
 <option>Não consigo atrair clientes</option>
-<option>As pessoas perguntam e não compram</option>
+<option>As pessoas perguntam, mas não compram</option>
 <option>Tenho clientes, mas vendo pouco</option>
-<option>Não sei divulgar minha empresa</option>
+<option>Não sei divulgar meu negócio</option>
 <option>Tenho dificuldade em fidelizar clientes</option>
 </select>
-<label>Onde você divulga?</label>
+</div>
+<div class="field">
+<label for="canal">Onde você divulga?</label>
 <select id="canal">
 <option>Instagram</option>
 <option>WhatsApp</option>
 <option>TikTok</option>
 <option>Facebook</option>
 <option>Vários canais</option>
-<option>Não divulgo</option>
+<option>Ainda não divulgo</option>
 </select>
-<label>Qual seu objetivo?</label>
+</div>
+<div class="field">
+<label for="objetivo">Qual é seu objetivo?</label>
 <select id="objetivo">
 <option>Vender mais</option>
 <option>Atrair novos clientes</option>
 <option>Melhorar minha divulgação</option>
 <option>Fidelizar clientes</option>
-<option>Organizar meu negócio</option>
 </select>
-<button type="submit">GERAR MEU DIAGNÓSTICO →</button>
+</div>
+</div>
+<button class="primary" type="submit">Gerar meu diagnóstico gratuito →</button>
 </form>
+
+<div class="result" id="resultado">
+<div class="eyebrow">Sua orientação inicial</div>
+<h3 id="tituloResultado"></h3>
+<p id="resumoResultado"></p>
+<h3>Orientações para começar</h3>
+<ol id="listaResultado"></ol>
+<p>Este é um diagnóstico inicial baseado nas respostas informadas. Para ter um plano estratégico completo, conheça o VENDE MAIS PRO.</p>
+<a href="#planos" class="primary">Conhecer o plano PRO</a>
+</div>
+</div>
 </section>
-<section class="card result" id="resultado">
-<h2>Seu diagnóstico</h2>
-<h3 id="titulo"></h3>
-<p id="resumo"></p>
-<h3>O que sabemos</h3>
-<ul id="fatos"></ul>
-<h3>Oportunidades para investigar</h3>
-<ul id="hipoteses"></ul>
-<h3>Seu plano de ação — 7 dias</h3>
-<ul id="plano"></ul>
-<h3>Ideia de publicação</h3>
-<p id="conteudo"></p>
-<button onclick="window.print()">SALVAR DIAGNÓSTICO EM PDF</button>
-</section>
-<p class="small">Protótipo inicial do VENDE MAIS. As recomendações são orientativas e não garantem vendas.</p>
 </main>
+
+<footer>
+<strong>VENDE MAIS</strong><br><br>
+Menos improviso. Mais estratégia.<br>
+© 2026 VENDE MAIS. Todos os direitos reservados.
+</footer>
+
 <script>
-const $=id=>document.getElementById(id);
-$("form").addEventListener("submit",function(e){
+function ir(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("form").addEventListener("submit",function(e){
 e.preventDefault();
-const nome=$("nome").value||"Sua empresa";
-const ramo=$("ramo").value;
-const produto=$("produto").value;
-const problema=$("problema").value;
-const canal=$("canal").value;
-const objetivo=$("objetivo").value;
-$("titulo").textContent=nome+" — "+ramo;
-$("resumo").textContent="Seu objetivo é "+objetivo.toLowerCase()+". Vamos começar investigando como melhorar a divulgação e transformar interesse em oportunidades de venda.";
-$("fatos").innerHTML=[ "Ramo: "+ramo,"Produto ou serviço: "+produto,"Dificuldade: "+problema,"Divulgação: "+canal,"Objetivo: "+objetivo].map(x=>"<li>"+x+"</li>").join("");
-$("hipoteses").innerHTML=[
-"O perfil pode não explicar claramente o que a empresa oferece e como comprar.",
-"O conteúdo pode não responder às dúvidas mais comuns do público.",
-"Pode faltar uma chamada clara para conversar ou solicitar informações.",
-"Precisamos analisar as métricas e ouvir clientes para confirmar essas hipóteses."
-].map(x=>"<li>"+x+"</li>").join("");
-$("plano").innerHTML=[
-"Dia 1: organize a biografia e as informações de contato.",
-"Dia 2: publique um conteúdo que explique seu produto ou serviço.",
-"Dia 3: faça uma enquete para descobrir dúvidas dos clientes.",
-"Dia 4: apresente sua empresa e sua experiência.",
-"Dia 5: divulgue uma oferta verdadeira e transparente.",
-"Dia 6: converse com interessados e responda às dúvidas.",
-"Dia 7: registre conversas, pedidos, vendas e resultados."
-].map(x=>"<li>"+x+"</li>").join("");
-$("conteudo").textContent="Você conhece "+produto+"? Entre em contato pelo "+canal+" para conhecer nossas opções e tirar suas dúvidas!";
-$("resultado").style.display="block";
-$("resultado").scrollIntoView({behavior:"smooth"});
+
+const nome=document.getElementById("nome").value.trim();
+const produto=document.getElementById("produto").value.trim();
+const ramo=document.getElementById("ramo").value;
+const problema=document.getElementById("problema").value;
+const canal=document.getElementById("canal").value;
+const objetivo=document.getElementById("objetivo").value;
+
+let orientacoes=[];
+
+if(problema.includes("atrair")){
+orientacoes=[
+"Defina o perfil de cliente que deseja alcançar.",
+"Explique os benefícios dos seus produtos ou serviços.",
+"Mostre exemplos reais do que sua empresa oferece.",
+"Use chamadas claras para convidar o público a entrar em contato."
+];
+}else if(problema.includes("perguntam")){
+orientacoes=[
+"Deixe preços e condições mais claros.",
+"Responda às dúvidas com agilidade.",
+"Explique os diferenciais da sua oferta.",
+"Faça um acompanhamento educado com pessoas interessadas."
+];
+}else if(problema.includes("vendo pouco")){
+orientacoes=[
+"Identifique quais produtos têm maior procura.",
+"Destaque os benefícios da sua oferta.",
+"Revise como apresenta seus produtos.",
+"Acompanhe as vendas para descobrir o que funciona."
+];
+}else if(problema.includes("divulgar")){
+orientacoes=[
+"Escolha um canal principal para começar.",
+"Organize fotos e informações dos seus produtos.",
+"Crie uma rotina simples de divulgação.",
+"Deixe claro como o cliente pode comprar."
+];
+}else{
+orientacoes=[
+"Organize os contatos de clientes atuais.",
+"Mantenha comunicação respeitosa e útil.",
+"Apresente novidades relevantes.",
+"Peça opiniões para melhorar o atendimento."
+];
+}
+
+document.getElementById("tituloResultado").textContent="Análise inicial de "+nome;
+document.getElementById("resumoResultado").textContent=
+"Seu negócio atua em "+ramo+" e oferece "+produto+
+". Seu canal principal é "+canal+". Seu objetivo é "+
+objetivo.toLowerCase()+". A dificuldade indicada foi: "+
+problema.toLowerCase()+".";
+
+const lista=document.getElementById("listaResultado");
+lista.innerHTML="";
+orientacoes.forEach(function(texto){
+const li=document.createElement("li");
+li.textContent=texto;
+lista.appendChild(li);
+});
+
+document.getElementById("resultado").style.display="block";
+document.getElementById("resultado").scrollIntoView({behavior:"smooth"});
 });
 </script>
 </body>
