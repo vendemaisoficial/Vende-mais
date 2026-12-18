@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VENDE MAIS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#181818;border-bottom:2px solid #ff6b19}
+.logo{font-size:27px;font-weight:900}
+.logo span,h2{color:#ff6b19}
+main{max-width:650px;margin:auto;padding:22px}
+.hero{padding:25px 0}
+.hero h1{font-size:36px;margin-bottom:10px}
+p{color:#bbb;line-height:1.5}
+.card{background:#1c1c1c;border:1px solid #333;border-radius:15px;padding:20px;margin:18px 0}
+label{display:block;margin:16px 0 7px;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #444;background:#111;color:white;font-size:16px}
+button{width:100%;padding:15px;background:#ff6b19;color:#111;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin-top:20px}
+.result{display:none}
+.result h3{color:#ff8a45}
+li{margin:12px 0;color:#ddd;line-height:1.5}
+.small{font-size:12px;color:#999}
+</style>
+</head>
+<body>
+<header><div class="logo">VENDE MAIS<span>.</span></div><div class="small">MENOS IMPROVISO. MAIS ESTRATÉGIA.</div></header>
+<main>
+<section class="hero">
+<h1>Sua empresa pode vender mais.</h1>
+<p>Descubra oportunidades para melhorar suas vendas com um diagnóstico inicial e um plano de ação personalizado.</p>
+</section>
+<section class="card">
+<h2>Conheça sua empresa</h2>
+<form id="form">
+<label>Nome da empresa</label>
+<input id="nome" placeholder="Nome da sua empresa">
+<label>Qual é o seu ramo?</label>
+<select id="ramo">
+<option>Beleza e estética</option>
+<option>Loja de roupas</option>
+<option>Alimentação</option>
+<option>Serviços</option>
+<option>Saúde</option>
+<option>Artesanato</option>
+<option>Outro</option>
+</select>
+<label>O que você vende?</label>
+<input id="produto" required placeholder="Ex.: roupas, bolos, botox">
+<label>Qual sua maior dificuldade?</label>
+<select id="problema">
+<option>Não consigo atrair clientes</option>
+<option>As pessoas perguntam e não compram</option>
+<option>Tenho clientes, mas vendo pouco</option>
+<option>Não sei divulgar minha empresa</option>
+<option>Tenho dificuldade em fidelizar clientes</option>
+</select>
+<label>Onde você divulga?</label>
+<select id="canal">
+<option>Instagram</option>
+<option>WhatsApp</option>
+<option>TikTok</option>
+<option>Facebook</option>
+<option>Vários canais</option>
+<option>Não divulgo</option>
+</select>
+<label>Qual seu objetivo?</label>
+<select id="objetivo">
+<option>Vender mais</option>
+<option>Atrair novos clientes</option>
+<option>Melhorar minha divulgação</option>
+<option>Fidelizar clientes</option>
+<option>Organizar meu negócio</option>
+</select>
+<button type="submit">GERAR MEU DIAGNÓSTICO →</button>
+</form>
+</section>
+<section class="card result" id="resultado">
+<h2>Seu diagnóstico</h2>
+<h3 id="titulo"></h3>
+<p id="resumo"></p>
+<h3>O que sabemos</h3>
+<ul id="fatos"></ul>
+<h3>Oportunidades para investigar</h3>
+<ul id="hipoteses"></ul>
+<h3>Seu plano de ação — 7 dias</h3>
+<ul id="plano"></ul>
+<h3>Ideia de publicação</h3>
+<p id="conteudo"></p>
+<button onclick="window.print()">SALVAR DIAGNÓSTICO EM PDF</button>
+</section>
+<p class="small">Protótipo inicial do VENDE MAIS. As recomendações são orientativas e não garantem vendas.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$("form").addEventListener("submit",function(e){
+e.preventDefault();
+const nome=$("nome").value||"Sua empresa";
+const ramo=$("ramo").value;
+const produto=$("produto").value;
+const problema=$("problema").value;
+const canal=$("canal").value;
+const objetivo=$("objetivo").value;
+$("titulo").textContent=nome+" — "+ramo;
+$("resumo").textContent="Seu objetivo é "+objetivo.toLowerCase()+". Vamos começar investigando como melhorar a divulgação e transformar interesse em oportunidades de venda.";
+$("fatos").innerHTML=[ "Ramo: "+ramo,"Produto ou serviço: "+produto,"Dificuldade: "+problema,"Divulgação: "+canal,"Objetivo: "+objetivo].map(x=>"<li>"+x+"</li>").join("");
+$("hipoteses").innerHTML=[
+"O perfil pode não explicar claramente o que a empresa oferece e como comprar.",
+"O conteúdo pode não responder às dúvidas mais comuns do público.",
+"Pode faltar uma chamada clara para conversar ou solicitar informações.",
+"Precisamos analisar as métricas e ouvir clientes para confirmar essas hipóteses."
+].map(x=>"<li>"+x+"</li>").join("");
+$("plano").innerHTML=[
+"Dia 1: organize a biografia e as informações de contato.",
+"Dia 2: publique um conteúdo que explique seu produto ou serviço.",
+"Dia 3: faça uma enquete para descobrir dúvidas dos clientes.",
+"Dia 4: apresente sua empresa e sua experiência.",
+"Dia 5: divulgue uma oferta verdadeira e transparente.",
+"Dia 6: converse com interessados e responda às dúvidas.",
+"Dia 7: registre conversas, pedidos, vendas e resultados."
+].map(x=>"<li>"+x+"</li>").join("");
+$("conteudo").textContent="Você conhece "+produto+"? Entre em contato pelo "+canal+" para conhecer nossas opções e tirar suas dúvidas!";
+$("resultado").style.display="block";
+$("resultado").scrollIntoView({behavior:"smooth"});
+});
+</script>
+</body>
+</html>
