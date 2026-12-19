@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,12 +8,8 @@
 <title>VENDE MAIS | Estratégia para crescer</title>
 <style>
 :root{
- --orange:#e8793e;
- --dark:#252521;
- --muted:#777770;
- --bg:#faf9f6;
- --white:#fff;
- --line:#eae8e2;
+ --orange:#e8793e;--dark:#252521;--muted:#777770;
+ --bg:#faf9f6;--white:#fff;--line:#eae8e2;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -69,7 +66,7 @@ p{color:var(--muted);line-height:1.7}
 .plan ul{list-style:none;padding:0;margin:20px 0 25px;flex:1}
 .plan li{font-size:13px;color:#555;padding:10px 0;border-bottom:1px solid #f0eee9}
 .plan li:before{content:"✓";color:var(--orange);font-weight:bold;margin-right:10px}
-.plan-button{display:block;text-align:center;border:1px solid var(--dark);border-radius:8px;padding:14px;font-size:13px;font-weight:bold}
+.plan-button{display:block;text-align:center;border:1px solid var(--dark);border-radius:8px;padding:14px;font-size:13px;font-weight:bold;background:white;color:var(--dark)}
 .pro .plan-button{background:var(--orange);color:white;border-color:var(--orange)}
 .plan-note{text-align:center;font-size:11px;margin-top:18px}
 .locked-section{background:#f0ede6;border-radius:15px;padding:32px;margin-top:35px}
@@ -86,10 +83,14 @@ p{color:var(--muted);line-height:1.7}
 .field.full{grid-column:1/-1}
 label{display:block;font-size:12px;font-weight:bold;margin-bottom:8px}
 input,select{width:100%;padding:14px;border:1px solid #deddd8;border-radius:8px;background:white;font-size:14px;color:var(--dark)}
-.form-card button{width:100%;margin-top:22px}
+.form-card button{width:100%;margin-top:14px}
 .result{display:none;background:#fbf5ef;border:1px solid #f0dfd2;border-radius:10px;padding:22px;margin-top:20px}
 .result li{font-size:14px;line-height:1.6;margin:10px 0}
 .result p{font-size:13px}
+.auth-message{font-size:13px;margin-top:15px;overflow-wrap:anywhere}
+.account-box{display:none;background:#fbf5ef;border:1px solid #f0dfd2;border-radius:10px;padding:20px;margin-top:20px}
+.account-box p{font-size:13px}
+.account-box button{margin-top:12px}
 footer{background:white;border-top:1px solid var(--line);text-align:center;padding:30px 15px;color:var(--muted);font-size:12px}
 @media(max-width:720px){
  .nav{padding:0 15px;min-height:67px}
@@ -122,8 +123,9 @@ footer{background:white;border-top:1px solid var(--line);text-align:center;paddi
 <a href="#recursos">Recursos</a>
 <a href="#planos">Planos</a>
 <a href="#diagnostico">Diagnóstico</a>
+<a href="#conta">Minha conta</a>
 </div>
-<button class="nav-btn" onclick="ir('planos')">Conhecer planos</button>
+<button class="nav-btn" onclick="ir('conta')">Minha conta</button>
 </nav>
 </header>
 
@@ -133,11 +135,7 @@ footer{background:white;border-top:1px solid var(--line);text-align:center;paddi
 <div>
 <div class="eyebrow">Menos improviso. Mais estratégia.</div>
 <h1>Seu negócio merece uma <span>estratégia melhor.</span></h1>
-<p>
-Uma plataforma para pequenos empreendedores que querem
-organizar suas ideias, melhorar sua divulgação e desenvolver
-estratégias para vender mais.
-</p>
+<p>Uma plataforma para pequenos empreendedores que querem organizar suas ideias, melhorar sua divulgação e desenvolver estratégias para vender mais.</p>
 <div class="hero-actions">
 <a href="#planos" class="primary">Conhecer os planos →</a>
 <a href="#diagnostico" class="secondary">Começar grátis</a>
@@ -163,21 +161,9 @@ estratégias para vender mais.
 <p>Comece gratuitamente e descubra as ferramentas disponíveis para desenvolver seu negócio.</p>
 </div>
 <div class="feature-grid">
-<div class="feature">
-<div class="feature-icon">◎</div>
-<h3>Diagnóstico empresarial</h3>
-<p>Identifique dificuldades e oportunidades da sua empresa.</p>
-</div>
-<div class="feature">
-<div class="feature-icon">↗</div>
-<h3>Estratégia de vendas</h3>
-<p>Receba orientações para melhorar a organização comercial.</p>
-</div>
-<div class="feature">
-<div class="feature-icon">✳</div>
-<h3>Marketing inteligente</h3>
-<p>Tenha acesso a ferramentas de conteúdo e divulgação no PRO.</p>
-</div>
+<div class="feature"><div class="feature-icon">◎</div><h3>Diagnóstico empresarial</h3><p>Identifique dificuldades e oportunidades da sua empresa.</p></div>
+<div class="feature"><div class="feature-icon">↗</div><h3>Estratégia de vendas</h3><p>Receba orientações para melhorar a organização comercial.</p></div>
+<div class="feature"><div class="feature-icon">✳</div><h3>Marketing inteligente</h3><p>Tenha acesso a ferramentas de conteúdo e divulgação no PRO.</p></div>
 </div>
 </section>
 
@@ -187,7 +173,6 @@ estratégias para vender mais.
 <h2>Comece do seu jeito.</h2>
 <p>Conheça o plano gratuito ou desbloqueie todos os recursos com o VENDE MAIS PRO.</p>
 </div>
-
 <div class="plans">
 <div class="plan">
 <div class="plan-label">PLANO GRATUITO</div>
@@ -201,7 +186,6 @@ estratégias para vender mais.
 </ul>
 <a href="#diagnostico" class="plan-button">Começar gratuitamente</a>
 </div>
-
 <div class="plan pro">
 <div class="plan-label">PLANO COMPLETO</div>
 <h3>VENDE MAIS PRO</h3>
@@ -220,8 +204,7 @@ estratégias para vender mais.
 <a href="https://mpago.la/1bYX7u1" target="_blank" rel="noopener" class="plan-button">Assinar VENDE MAIS PRO →</a>
 </div>
 </div>
-<p class="plan-note">O pagamento é processado pelo Mercado Pago. O acesso automático será integrado em uma próxima etapa.</p>
-
+<p class="plan-note">O pagamento é processado pelo Mercado Pago. A liberação automática do PRO será ativada após a integração segura da assinatura.</p>
 <div class="locked-section">
 <div class="eyebrow">Exclusivo para assinantes PRO</div>
 <h3 class="locked-title">Mais ferramentas. Mais possibilidades.</h3>
@@ -237,69 +220,60 @@ estratégias para vender mais.
 </div>
 </section>
 
+<section class="section" id="conta">
+<div class="form-card">
+<div class="eyebrow">Área do cliente</div>
+<h2>Entre no VENDE MAIS</h2>
+<p>Crie sua conta gratuitamente ou entre para acessar sua plataforma.</p>
+<div id="authForms">
+<div class="form-grid">
+<div class="field full">
+<label for="authEmail">E-mail</label>
+<input id="authEmail" type="email" autocomplete="email" placeholder="seuemail@exemplo.com">
+</div>
+<div class="field full">
+<label for="authPassword">Senha</label>
+<input id="authPassword" type="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres">
+</div>
+</div>
+<button class="primary" id="signupButton" type="button">Criar minha conta grátis</button>
+<button class="plan-button" id="loginButton" type="button">Já tenho uma conta — Entrar</button>
+</div>
+<p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+<div class="account-box" id="accountInfo">
+<h3>Minha conta</h3>
+<p id="accountEmail"></p>
+<p>Meu plano: <strong id="accountPlan">FREE</strong></p>
+<p id="accountNotice">Seu plano e seus dados são consultados com segurança.</p>
+<button class="plan-button" id="logoutButton" type="button">Sair da conta</button>
+</div>
+</div>
+</section>
+
 <section class="section" id="diagnostico">
 <div class="form-card">
 <div class="eyebrow">Acesso gratuito</div>
 <h2>Vamos conhecer seu negócio?</h2>
 <p>Responda às perguntas e receba um diagnóstico inicial com orientações.</p>
-
 <form id="form">
 <div class="form-grid">
-<div class="field">
-<label for="nome">Nome da empresa</label>
-<input id="nome" placeholder="Ex.: Minha Loja" required>
-</div>
-<div class="field">
-<label for="ramo">Segmento</label>
+<div class="field"><label for="nome">Nome da empresa</label><input id="nome" placeholder="Ex.: Minha Loja" required></div>
+<div class="field"><label for="ramo">Segmento</label>
 <select id="ramo">
-<option>Beleza e estética</option>
-<option>Moda e vestuário</option>
-<option>Alimentação</option>
-<option>Serviços</option>
-<option>Saúde</option>
-<option>Artesanato</option>
-<option>Educação</option>
-<option>Outro</option>
-</select>
-</div>
-<div class="field full">
-<label for="produto">O que sua empresa vende?</label>
-<input id="produto" placeholder="Descreva seus produtos ou serviços" required>
-</div>
-<div class="field full">
-<label for="problema">Qual é sua maior dificuldade?</label>
+<option>Beleza e estética</option><option>Moda e vestuário</option><option>Alimentação</option><option>Serviços</option><option>Saúde</option><option>Artesanato</option><option>Educação</option><option>Outro</option>
+</select></div>
+<div class="field full"><label for="produto">O que sua empresa vende?</label><input id="produto" placeholder="Descreva seus produtos ou serviços" required></div>
+<div class="field full"><label for="problema">Qual é sua maior dificuldade?</label>
 <select id="problema">
-<option>Não consigo atrair clientes</option>
-<option>As pessoas perguntam, mas não compram</option>
-<option>Tenho clientes, mas vendo pouco</option>
-<option>Não sei divulgar meu negócio</option>
-<option>Tenho dificuldade em fidelizar clientes</option>
-</select>
-</div>
-<div class="field">
-<label for="canal">Onde você divulga?</label>
-<select id="canal">
-<option>Instagram</option>
-<option>WhatsApp</option>
-<option>TikTok</option>
-<option>Facebook</option>
-<option>Vários canais</option>
-<option>Ainda não divulgo</option>
-</select>
-</div>
-<div class="field">
-<label for="objetivo">Qual é seu objetivo?</label>
-<select id="objetivo">
-<option>Vender mais</option>
-<option>Atrair novos clientes</option>
-<option>Melhorar minha divulgação</option>
-<option>Fidelizar clientes</option>
-</select>
-</div>
+<option>Não consigo atrair clientes</option><option>As pessoas perguntam, mas não compram</option><option>Tenho clientes, mas vendo pouco</option><option>Não sei divulgar meu negócio</option><option>Tenho dificuldade em fidelizar clientes</option>
+</select></div>
+<div class="field"><label for="canal">Onde você divulga?</label>
+<select id="canal"><option>Instagram</option><option>WhatsApp</option><option>TikTok</option><option>Facebook</option><option>Vários canais</option><option>Ainda não divulgo</option></select></div>
+<div class="field"><label for="objetivo">Qual é seu objetivo?</label>
+<select id="objetivo"><option>Vender mais</option><option>Atrair novos clientes</option><option>Melhorar minha divulgação</option><option>Fidelizar clientes</option></select></div>
 </div>
 <button class="primary" type="submit">Gerar meu diagnóstico gratuito →</button>
 </form>
-
 <div class="result" id="resultado">
 <div class="eyebrow">Sua orientação inicial</div>
 <h3 id="tituloResultado"></h3>
@@ -319,77 +293,219 @@ Menos improviso. Mais estratégia.<br>
 © 2026 VENDE MAIS. Todos os direitos reservados.
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL = "https://ufyczcfpdpntejdqidyj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_TgYqQR2ZBH-9f9khJnfWkQ_2eAjpmC3";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 function ir(id){
-document.getElementById(id).scrollIntoView({behavior:"smooth"});
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
 
-document.getElementById("form").addEventListener("submit",function(e){
-e.preventDefault();
+const emailInput = document.getElementById("authEmail");
+const passwordInput = document.getElementById("authPassword");
+const authMessage = document.getElementById("authMessage");
+const authForms = document.getElementById("authForms");
+const accountInfo = document.getElementById("accountInfo");
 
-const nome=document.getElementById("nome").value.trim();
-const produto=document.getElementById("produto").value.trim();
-const ramo=document.getElementById("ramo").value;
-const problema=document.getElementById("problema").value;
-const canal=document.getElementById("canal").value;
-const objetivo=document.getElementById("objetivo").value;
-
-let orientacoes=[];
-
-if(problema.includes("atrair")){
-orientacoes=[
-"Defina o perfil de cliente que deseja alcançar.",
-"Explique os benefícios dos seus produtos ou serviços.",
-"Mostre exemplos reais do que sua empresa oferece.",
-"Use chamadas claras para convidar o público a entrar em contato."
-];
-}else if(problema.includes("perguntam")){
-orientacoes=[
-"Deixe preços e condições mais claros.",
-"Responda às dúvidas com agilidade.",
-"Explique os diferenciais da sua oferta.",
-"Faça um acompanhamento educado com pessoas interessadas."
-];
-}else if(problema.includes("vendo pouco")){
-orientacoes=[
-"Identifique quais produtos têm maior procura.",
-"Destaque os benefícios da sua oferta.",
-"Revise como apresenta seus produtos.",
-"Acompanhe as vendas para descobrir o que funciona."
-];
-}else if(problema.includes("divulgar")){
-orientacoes=[
-"Escolha um canal principal para começar.",
-"Organize fotos e informações dos seus produtos.",
-"Crie uma rotina simples de divulgação.",
-"Deixe claro como o cliente pode comprar."
-];
-}else{
-orientacoes=[
-"Organize os contatos de clientes atuais.",
-"Mantenha comunicação respeitosa e útil.",
-"Apresente novidades relevantes.",
-"Peça opiniões para melhorar o atendimento."
-];
+function mensagem(texto, erro=false){
+  authMessage.textContent = texto;
+  authMessage.style.color = erro ? "#b42318" : "#38734a";
 }
 
-document.getElementById("tituloResultado").textContent="Análise inicial de "+nome;
-document.getElementById("resumoResultado").textContent=
-"Seu negócio atua em "+ramo+" e oferece "+produto+
-". Seu canal principal é "+canal+". Seu objetivo é "+
-objetivo.toLowerCase()+". A dificuldade indicada foi: "+
-problema.toLowerCase()+".";
+async function carregarConta(user){
+  if(!user){
+    accountInfo.style.display = "none";
+    authForms.style.display = "block";
+    return;
+  }
 
-const lista=document.getElementById("listaResultado");
-lista.innerHTML="";
-orientacoes.forEach(function(texto){
-const li=document.createElement("li");
-li.textContent=texto;
-lista.appendChild(li);
+  document.getElementById("accountEmail").textContent =
+    "E-mail: " + user.email;
+
+  const {data, error} = await supabaseClient
+    .from("profiles")
+    .select("plan")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if(error){
+    mensagem("Sua conta entrou, mas não foi possível consultar o plano. Tente atualizar a página.", true);
+    return;
+  }
+
+  const plano = data && data.plan ? data.plan : "FREE";
+  document.getElementById("accountPlan").textContent = plano;
+  document.getElementById("accountNotice").textContent =
+    plano === "PRO"
+      ? "Sua assinatura PRO está registrada."
+      : "Você está no plano gratuito. Assine o PRO para solicitar acesso aos recursos completos.";
+
+  authForms.style.display = "none";
+  accountInfo.style.display = "block";
+  mensagem("Você está conectado!");
+}
+
+document.getElementById("signupButton").addEventListener("click", async function(){
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  if(!email || password.length < 6){
+    mensagem("Informe um e-mail válido e uma senha com pelo menos 6 caracteres.", true);
+    return;
+  }
+
+  this.disabled = true;
+  mensagem("Criando sua conta...");
+
+  const {data, error} = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options:{
+      emailRedirectTo: window.location.origin + window.location.pathname
+    }
+  });
+
+  this.disabled = false;
+
+  if(error){
+    mensagem(error.message, true);
+    return;
+  }
+
+  if(data.session){
+    mensagem("Conta criada com sucesso!");
+    await carregarConta(data.user);
+  }else{
+    mensagem("Cadastro iniciado! Confira seu e-mail e clique no link de confirmação para ativar sua conta.");
+  }
 });
 
-document.getElementById("resultado").style.display="block";
-document.getElementById("resultado").scrollIntoView({behavior:"smooth"});
+document.getElementById("loginButton").addEventListener("click", async function(){
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  if(!email || !password){
+    mensagem("Preencha seu e-mail e sua senha.", true);
+    return;
+  }
+
+  this.disabled = true;
+  mensagem("Entrando...");
+
+  const {data, error} = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  this.disabled = false;
+
+  if(error){
+    mensagem("Não foi possível entrar: " + error.message, true);
+    return;
+  }
+
+  mensagem("Login realizado!");
+  await carregarConta(data.user);
+});
+
+document.getElementById("logoutButton").addEventListener("click", async function(){
+  const {error} = await supabaseClient.auth.signOut();
+
+  if(error){
+    mensagem("Não foi possível sair: " + error.message, true);
+    return;
+  }
+
+  accountInfo.style.display = "none";
+  authForms.style.display = "block";
+  emailInput.value = "";
+  passwordInput.value = "";
+  mensagem("Você saiu da sua conta.");
+});
+
+supabaseClient.auth.onAuthStateChange((_event, session)=>{
+  carregarConta(session ? session.user : null);
+});
+
+(async function iniciar(){
+  const {data} = await supabaseClient.auth.getSession();
+  if(data.session){
+    await carregarConta(data.session.user);
+  }
+})();
+
+document.getElementById("form").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const nome=document.getElementById("nome").value.trim();
+  const produto=document.getElementById("produto").value.trim();
+  const ramo=document.getElementById("ramo").value;
+  const problema=document.getElementById("problema").value;
+  const canal=document.getElementById("canal").value;
+  const objetivo=document.getElementById("objetivo").value;
+
+  let orientacoes=[];
+
+  if(problema.includes("atrair")){
+    orientacoes=[
+      "Defina o perfil de cliente que deseja alcançar.",
+      "Explique os benefícios dos seus produtos ou serviços.",
+      "Mostre exemplos reais do que sua empresa oferece.",
+      "Use chamadas claras para convidar o público a entrar em contato."
+    ];
+  }else if(problema.includes("perguntam")){
+    orientacoes=[
+      "Deixe preços e condições mais claros.",
+      "Responda às dúvidas com agilidade.",
+      "Explique os diferenciais da sua oferta.",
+      "Faça um acompanhamento educado com pessoas interessadas."
+    ];
+  }else if(problema.includes("vendo pouco")){
+    orientacoes=[
+      "Identifique quais produtos têm maior procura.",
+      "Destaque os benefícios da sua oferta.",
+      "Revise como apresenta seus produtos.",
+      "Acompanhe as vendas para descobrir o que funciona."
+    ];
+  }else if(problema.includes("divulgar")){
+    orientacoes=[
+      "Escolha um canal principal para começar.",
+      "Organize fotos e informações dos seus produtos.",
+      "Crie uma rotina simples de divulgação.",
+      "Deixe claro como o cliente pode comprar."
+    ];
+  }else{
+    orientacoes=[
+      "Organize os contatos de clientes atuais.",
+      "Mantenha comunicação respeitosa e útil.",
+      "Apresente novidades relevantes.",
+      "Peça opiniões para melhorar o atendimento."
+    ];
+  }
+
+  document.getElementById("tituloResultado").textContent="Análise inicial de "+nome;
+  document.getElementById("resumoResultado").textContent=
+    "Seu negócio atua em "+ramo+" e oferece "+produto+
+    ". Seu canal principal é "+canal+". Seu objetivo é "+
+    objetivo.toLowerCase()+". A dificuldade indicada foi: "+
+    problema.toLowerCase()+".";
+
+  const lista=document.getElementById("listaResultado");
+  lista.innerHTML="";
+  orientacoes.forEach(function(texto){
+    const li=document.createElement("li");
+    li.textContent=texto;
+    lista.appendChild(li);
+  });
+
+  document.getElementById("resultado").style.display="block";
+  document.getElementById("resultado").scrollIntoView({behavior:"smooth"});
 });
 </script>
 </body>
